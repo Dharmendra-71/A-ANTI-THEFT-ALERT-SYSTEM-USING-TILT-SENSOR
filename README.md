@@ -52,7 +52,57 @@ The board is programmable using the Arduino IDE (Integrated Development Environm
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## PROGRAM
+
+const int tiltPin = 2;
+const int ledPin = 13;
+const int buzzerPin = 8;
+
+int tiltState;
+
+void setup()
+{
+    pinMode(tiltPin, INPUT_PULLUP);
+    pinMode(ledPin, OUTPUT);
+    pinMode(buzzerPin, OUTPUT);
+
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    tiltState = digitalRead(tiltPin);
+
+    if (tiltState == LOW)
+    {
+        digitalWrite(ledPin, HIGH);
+        digitalWrite(buzzerPin, HIGH);
+
+        Serial.println("WARNING! TILT DETECTED");
+    }
+    else
+    {
+        digitalWrite(ledPin, LOW);
+        digitalWrite(buzzerPin, LOW);
+
+        Serial.println("System Normal");
+    }
+
+    delay(200);
+}
+
 ## OUTPUT
+System Normal
+System Normal
+WARNING! TILT DETECTED
+WARNING! TILT DETECTED
+System Normal
+System Normal
+
+##Observation Table
+Sensor condition	       LED	       Buzzer
+Normal position	         OFF	        OFF
+Tilt detected	           ON	          ON
+Returned to normal	     OFF	        OFF
 
 
 ## Result: 
